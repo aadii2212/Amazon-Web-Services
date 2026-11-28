@@ -1,0 +1,231 @@
+Amazon EBS (Elastic Block Store)
+
+1. Introduction
+  Amazon EBS (Elastic Block Store) is an AWS block storage service that provides persistent virtual storage volumes       for Amazon EC2 instances.
+
+  EBS works like a virtual hard drive that can be attached to an EC2 instance to store operating systems,applications,   databases, and other data.
+
+2. Key Concepts of EBS
+
+  EBS provides block-level storage.
+
+  EBS volumes are created within a specific Availability Zone.
+
+  An EBS volume can be attached to an EC2 instance in the same Availability Zone.
+
+  One EC2 instance can have multiple EBS volumes attached.
+
+  An EBS volume can generally be attached to one EC2 instance at a time.
+
+  EBS volumes are persistent independently of the EC2 instance, subject to volume deletion settings.
+
+  EBS volumes can be detached and reattached to another compatible instance in the same Availability Zone.
+
+3. Features of EBS
+
+  Persistent block storage.
+
+  Flexible storage capacity.
+
+  Multiple volume types.
+
+  Backup using EBS snapshots.
+
+  Encryption support.
+
+  Independent storage management.
+
+  Integration with EC2 instances.
+
+4. EBS Volume Types
+
+  Volume Type
+
+Description
+
+  General Purpose SSD (gp3, gp2)
+
+  Suitable for most workloads
+
+  Provisioned IOPS SSD (io2, io1)
+
+  High-performance databases and I/O-intensive applications
+
+  Throughput Optimized HDD (st1)
+
+  Frequently accessed, throughput-intensive workloads
+
+  Cold HDD (sc1)
+
+  Infrequently accessed data
+
+5. How to Create an EBS Volume
+
+Steps:
+
+  Open the AWS Management Console.
+
+  Navigate to EC2.
+
+  Select Elastic Block Store.
+
+  Click Volumes.
+
+  Click Create Volume.
+
+  Select the volume type.
+
+  Specify the storage size.
+
+  Select the Availability Zone.
+
+  Click Create Volume.
+
+Important: Select the same Availability Zone as your target EC2 instance.
+
+6. How to Attach an EBS Volume to EC2
+
+Steps:
+
+  Open EC2 Dashboard.
+
+  Navigate to Elastic Block Store → Volumes.
+
+  Select the newly created volume.
+
+  Click Actions.
+
+  Select Attach Volume.
+
+  Choose the target EC2 instance.
+
+  Confirm the device name.
+
+  Click Attach Volume.
+
+7. How to Initialize an EBS Volume in a Windows EC2 Instance
+
+  After attaching an EBS volume, Windows needs to initialize and format the disk before it can be used.
+
+Steps:
+
+  Attach the EBS volume to the Windows EC2 instance.
+
+  Connect to the EC2 instance using Remote Desktop Protocol (RDP).
+
+  Open Server Manager.
+
+  Navigate to File and Storage Services.
+
+  Select Disks.
+
+  Locate the newly attached unallocated disk.
+
+  Right-click and select Initialize.
+
+  Confirm the initialization.
+
+  Right-click the unallocated space.
+
+  Select New Volume.
+
+  Follow the wizard.
+
+  Assign a drive letter.
+
+  Format the volume using NTFS.
+
+  Complete the wizard.
+
+Alternative: You can also use Disk Management (diskmgmt.msc) to initialize, partition, and format the disk.
+
+8. Important EBS Concepts
+
+  Availability Zone Dependency
+
+  EBS volumes are Availability Zone specific. A volume created in one Availability Zone cannot be directly attached to   an instance in another Availability Zone.
+
+  EBS Snapshots
+
+  Snapshots are point-in-time backups of EBS volumes stored in AWS-managed storage.
+
+Uses:
+
+  Backup and recovery.
+  
+  Disaster recovery.
+  
+  Creating new EBS volumes.
+  
+  Copying backups across regions.
+  
+  EBS Encryption
+  
+  EBS supports encryption to protect data at rest and data transferred between an EC2 instance and its attached volume.
+  
+  EBS Multi-Attach
+  
+  Certain Provisioned IOPS SSD volumes (io1 and io2) support Multi-Attach, allowing one volume to be attached to     multiple Nitro-based EC2 instances in the same Availability Zone, subject to supported configurations and application-level coordination.
+
+9. EBS vs Instance Store
+
+EBS
+
+  Persistent block storage
+  
+  Data can persist after instance stop
+  
+  Can detach and reattach
+  
+  Supports snapshot 
+
+Instance Store
+
+  Temporary block storage
+  
+  Data is lost when the instance is stopped or terminated
+  
+  Cannot detach and reattach like EBS
+  
+  Does not support EBS snapshots
+
+10. Real-World Use Cases
+
+  Expanding EC2 storage capacity.
+  
+  Hosting databases.
+  
+  Storing application data.
+  
+  Supporting enterprise applications.
+  
+  Backup and disaster recovery.
+  
+  Providing persistent storage for servers.
+
+11. Learning Outcomes
+
+  After studying Amazon EBS, I understood:
+  
+  What block storage is.
+  
+  How EBS volumes work.
+  
+  Different EBS volume types.
+  
+  How to create and attach EBS volumes.
+  
+  How to initialize and format disks in Windows EC2.
+  
+  The importance of Availability Zones.
+  
+  EBS snapshots and encryption.
+
+References
+
+Amazon EBS Documentation
+Amazon EC2 Documentation
+
+Author: AWS & DevOps Learner
+
+Learning AWS concepts, practicing cloud implementations, and documenting my technical journey.
